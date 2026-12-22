@@ -1,0 +1,242 @@
+==============================================================================
+ARTIFICIAL INTELLIGENCE - ASSIGNMENT 4: REINFORCEMENT LEARNING
+5x5 Stochastic Grid World | gamma = 0.95 | theta = 1e-10 | PI seed = 42
+==============================================================================
+
+------------------------------------------------------------------------------
+Configuration 1: R1 = 100, R2 = 110
+------------------------------------------------------------------------------
+Reward Grid:
+     100      1      0     -1    110
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+
+VALUE ITERATION (converged in 80 iterations, final delta = 7.364e-11, residual = 5.130e-11):
+State-Value Function V*(s):
+    100.0000    93.4803    91.2984    98.7220   110.0000
+     94.3693    88.6983    85.2029    89.6851    97.0116
+     89.2409    83.8714    79.4001    81.3113    85.5305
+     84.6274    79.5465    74.1875    73.7081    75.4511
+     80.9024    76.3545    70.9878    67.5833    67.4017
+
+Optimal Policy:
+   EXIT    ←      →      →     EXIT 
+    ↑      ←      ↑      ↑      ↑   
+    ↑      ←      ↑      ↑      ↑   
+    ↑      ←      ←      ↑      ↑   
+    ↑      ←      ←      ↑      ↑   
+
+Tied optimal actions: None
+
+POLICY ITERATION (seed=42, 3 policy improvement iterations, 495 total eval sweeps, residual = 5.946e-11):
+Initial Random Policy:
+   EXIT    ↑      ↑      →     EXIT 
+    ↓      ↓      ↓      ↑      ↑   
+    ←      ↑      ↑      ↑      ↓   
+    ↓      ↑      ↓      ←      ↓   
+    ←      →      ↑      ↓      ←   
+
+Step-by-step PI history:
+  Iter 1: eval_sweeps=353, eval_delta=9.75e-11, actions_changed=16, stable=False
+  Iter 2: eval_sweeps=76, eval_delta=7.77e-11, actions_changed=9, stable=False
+  Iter 3: eval_sweeps=66, eval_delta=8.54e-11, actions_changed=0, stable=True
+
+Final State-Value Function V*(s):
+    100.0000    93.4803    91.2984    98.7220   110.0000
+     94.3693    88.6983    85.2029    89.6851    97.0116
+     89.2409    83.8714    79.4001    81.3113    85.5305
+     84.6274    79.5465    74.1875    73.7081    75.4511
+     80.9024    76.3545    70.9878    67.5833    67.4017
+
+Final Optimal Policy:
+   EXIT    ←      →      →     EXIT 
+    ↑      ←      ↑      ↑      ↑   
+    ↑      ←      ↑      ↑      ↑   
+    ↑      ←      ←      ↑      ↑   
+    ↑      ←      ←      ↑      ↑   
+
+VI vs PI Comparison:
+  max |V_VI(s) - V_PI(s)| = 2.694e-11
+  Exact policy match      = True
+  Non-tie differences     = []
+
+------------------------------------------------------------------------------
+Configuration 2: R1 = 10, R2 = 100
+------------------------------------------------------------------------------
+Reward Grid:
+      10      1      0     -1    100
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+
+VALUE ITERATION (converged in 86 iterations, final delta = 8.170e-11, residual = 5.782e-11):
+State-Value Function V*(s):
+     10.0000    68.6509    80.6454    89.3142   100.0000
+     60.5242    68.9453    74.4039    80.7159    87.8327
+     62.9027    65.2113    68.5971    72.7312    77.0591
+     61.1748    61.7919    63.3053    65.4505    67.5813
+     59.6074    58.9552    58.9489    59.4737    59.9896
+
+Optimal Policy:
+   EXIT    →      →      →     EXIT 
+    →      →      →      ↑      ↑   
+    →      ↑      ↑      ↑      ↑   
+    ↑      ↑      ↑      ↑      ↑   
+    ↑      ↑      ↑      ↑      ↑   
+
+Tied optimal actions: None
+
+POLICY ITERATION (seed=42, 4 policy improvement iterations, 663 total eval sweeps, residual = 5.532e-11):
+Initial Random Policy:
+   EXIT    ↑      ↑      →     EXIT 
+    ↓      ↓      ↓      ↑      ↑   
+    ←      ↑      ↑      ↑      ↓   
+    ↓      ↑      ↓      ←      ↓   
+    ←      →      ↑      ↓      ←   
+
+Step-by-step PI history:
+  Iter 1: eval_sweeps=349, eval_delta=9.57e-11, actions_changed=15, stable=False
+  Iter 2: eval_sweeps=182, eval_delta=9.40e-11, actions_changed=9, stable=False
+  Iter 3: eval_sweeps=73, eval_delta=9.05e-11, actions_changed=1, stable=False
+  Iter 4: eval_sweeps=59, eval_delta=7.73e-11, actions_changed=0, stable=True
+
+Final State-Value Function V*(s):
+     10.0000    68.6509    80.6454    89.3142   100.0000
+     60.5242    68.9453    74.4039    80.7159    87.8327
+     62.9027    65.2113    68.5971    72.7312    77.0591
+     61.1748    61.7919    63.3053    65.4505    67.5813
+     59.6074    58.9552    58.9489    59.4737    59.9896
+
+Final Optimal Policy:
+   EXIT    →      →      →     EXIT 
+    →      →      →      ↑      ↑   
+    →      ↑      ↑      ↑      ↑   
+    ↑      ↑      ↑      ↑      ↑   
+    ↑      ↑      ↑      ↑      ↑   
+
+VI vs PI Comparison:
+  max |V_VI(s) - V_PI(s)| = 9.479e-12
+  Exact policy match      = True
+  Non-tie differences     = []
+
+------------------------------------------------------------------------------
+Configuration 3: R1 = 1, R2 = 10
+------------------------------------------------------------------------------
+Reward Grid:
+       1      1      0     -1     10
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+
+VALUE ITERATION (converged in 460 iterations, final delta = 9.710e-11, residual = 9.222e-11):
+State-Value Function V*(s):
+      1.0000    27.9047    26.9821    22.4166    10.0000
+     32.3567    32.4744    29.5312    25.1989    19.6732
+     36.2447    34.5024    31.3533    26.9697    22.0729
+     36.7667    35.1164    32.0167    27.6729    22.8653
+     36.8339    35.2347    32.1769    27.8677    23.0916
+
+Optimal Policy:
+   EXIT    ↓      ↓      ←     EXIT 
+    ↓      ↓      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+
+Tied optimal actions: [{'state': [4, 0], 'actions': ['Down', 'Left']}]
+
+POLICY ITERATION (seed=42, 3 policy improvement iterations, 1127 total eval sweeps, residual = 9.415e-11):
+Initial Random Policy:
+   EXIT    ↑      ↑      →     EXIT 
+    ↓      ↓      ↓      ↑      ↑   
+    ←      ↑      ↑      ↑      ↓   
+    ↓      ↑      ↓      ←      ↓   
+    ←      →      ↑      ↓      ←   
+
+Step-by-step PI history:
+  Iter 1: eval_sweeps=334, eval_delta=9.39e-11, actions_changed=16, stable=False
+  Iter 2: eval_sweeps=375, eval_delta=9.55e-11, actions_changed=9, stable=False
+  Iter 3: eval_sweeps=418, eval_delta=9.91e-11, actions_changed=0, stable=True
+
+Final State-Value Function V*(s):
+      1.0000    27.9047    26.9821    22.4166    10.0000
+     32.3567    32.4744    29.5312    25.1989    19.6732
+     36.2447    34.5024    31.3533    26.9697    22.0729
+     36.7667    35.1164    32.0167    27.6729    22.8653
+     36.8339    35.2347    32.1769    27.8677    23.0916
+
+Final Optimal Policy:
+   EXIT    ↓      ↓      ←     EXIT 
+    ↓      ↓      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+
+VI vs PI Comparison:
+  max |V_VI(s) - V_PI(s)| = 3.863e-11
+  Exact policy match      = True
+  Non-tie differences     = []
+
+------------------------------------------------------------------------------
+Configuration 4: R1 = 10, R2 = 15
+------------------------------------------------------------------------------
+Reward Grid:
+      10      1      0     -1     15
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+       2      1      0     -1     -2
+
+VALUE ITERATION (converged in 457 iterations, final delta = 9.770e-11, residual = 9.279e-11):
+State-Value Function V*(s):
+     10.0000    29.1728    27.4684    23.3426    15.0000
+     33.4638    32.8450    29.8795    25.6170    20.5294
+     36.4127    34.6706    31.5213    27.1497    22.3035
+     36.8131    35.1724    32.0798    27.7430    22.9452
+     36.8651    35.2671    32.2112    27.9044    23.1311
+
+Optimal Policy:
+   EXIT    ↓      ↓      ←     EXIT 
+    ↓      ↓      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+
+Tied optimal actions: [{'state': [4, 0], 'actions': ['Down', 'Left']}]
+
+POLICY ITERATION (seed=42, 4 policy improvement iterations, 1414 total eval sweeps, residual = 9.382e-11):
+Initial Random Policy:
+   EXIT    ↑      ↑      →     EXIT 
+    ↓      ↓      ↓      ↑      ↑   
+    ←      ↑      ↑      ↑      ↓   
+    ↓      ↑      ↓      ←      ↓   
+    ←      →      ↑      ↓      ←   
+
+Step-by-step PI history:
+  Iter 1: eval_sweeps=336, eval_delta=9.63e-11, actions_changed=16, stable=False
+  Iter 2: eval_sweeps=370, eval_delta=9.76e-11, actions_changed=10, stable=False
+  Iter 3: eval_sweeps=414, eval_delta=9.70e-11, actions_changed=3, stable=False
+  Iter 4: eval_sweeps=294, eval_delta=9.88e-11, actions_changed=0, stable=True
+
+Final State-Value Function V*(s):
+     10.0000    29.1728    27.4684    23.3426    15.0000
+     33.4638    32.8450    29.8795    25.6170    20.5294
+     36.4127    34.6706    31.5213    27.1497    22.3035
+     36.8131    35.1724    32.0798    27.7430    22.9452
+     36.8651    35.2671    32.2112    27.9044    23.1311
+
+Final Optimal Policy:
+   EXIT    ↓      ↓      ←     EXIT 
+    ↓      ↓      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+    ↓      ←      ←      ←      ←   
+
+VI vs PI Comparison:
+  max |V_VI(s) - V_PI(s)| = 2.050e-11
+  Exact policy match      = True
+  Non-tie differences     = []

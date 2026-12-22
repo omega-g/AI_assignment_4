@@ -1,0 +1,10 @@
+# Artificial Intelligence — Assignment 4: Reinforcement Learning
+#
+# All core MDP logic, Value Iteration, Policy Iteration, unit tests,
+# SVG visualization generation, and HTML report generation rely strictly
+# on the Python 3.10+ standard library (no external RL libraries used).
+#
+# Optional tools (NOT required to execute the Python code):
+#   - Google Chrome or Microsoft Edge (used only to export report/report.html to PDF)
+#   - numpy>=1.24.0
+#   - matplotlib>=3.7.0
